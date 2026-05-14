@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High School Exam Result Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+    </div>
+
+    <div class="calculator-container">
+        <header>
+            <h1>Exam Result Calculator</h1>
+            <p>Enter marks for each subject (Out of 100)</p>
+        </header>
+
+        <form id="resultForm" onsubmit="event.preventDefault(); calculateResult();">
+            <div class="marks-input-grid">
+                <div class="input-group">
+                    <label>Myanmar</label>
+                    <input type="number" id="mm" min="0" max="100" placeholder="0-100" required>
+                </div>
+                <div class="input-group">
+                    <label>English</label>
+                    <input type="number" id="eng" min="0" max="100" placeholder="0-100" required>
+                </div>
+                <div class="input-group">
+                    <label>Mathematics</label>
+                    <input type="number" id="math" min="0" max="100" placeholder="0-100" required>
+                </div>
+                <div class="input-group">
+                    <label>Chemistry</label>
+                    <input type="number" id="chem" min="0" max="100" placeholder="0-100" required>
+                </div>
+                <div class="input-group">
+                    <label>Physics</label>
+                    <input type="number" id="phys" min="0" max="100" placeholder="0-100" required>
+                </div>
+                <div class="input-group">
+                    <label>Biology</label>
+                    <input type="number" id="bio" min="0" max="100" placeholder="0-100" required>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-calculate">Check Result</button>
+        </form>
+
+        <div id="resultDisplay" class="result-display hidden">
+            <hr class="divider">
+            <div class="result-summary">
+                <div class="summary-item">
+                    <span class="label">Total Marks</span>
+                    <span class="value" id="totalMarks">0</span>
+                </div>
+                <div class="summary-item">
+                    <span class="label">Percentage</span>
+                    <span class="value" id="percentage">0%</span>
+                </div>
+                <div class="summary-item overall-status" id="statusBox">
+                    <span class="value" id="overallStatus">-</span>
+                </div>
+            </div>
+
+            <div class="detailed-analysis">
+                <h3>Detailed Analysis</h3>
+                <ul id="analysisList">
+                    </ul>
+            </div>
+            
+            <button class="btn-reset" onclick="resetForm()">Calculate Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

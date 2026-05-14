@@ -1,0 +1,269 @@
+/* --- Basic Reset --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', 'Pyidaungsu', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* နောက်ခံ အရောင်ပြေး */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    overflow-x: hidden;
+    padding: 20px;
+}
+
+/* --- Background Decor --- */
+.background-circles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.circle-1 {
+    width: 300px;
+    height: 300px;
+    top: -50px;
+    left: -50px;
+}
+
+.circle-2 {
+    width: 200px;
+    height: 200px;
+    bottom: -50px;
+    right: 20px;
+}
+
+/* --- Main Calculator Container (Glassmorphism) --- */
+.calculator-container {
+    background: rgba(255, 255, 255, 0.1); /* Translucent background */
+    backdrop-filter: blur(10px); /* Blur effect */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 40px;
+    width: 100%;
+    max-width: 650px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    color: white;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    color: #fff;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+header p {
+    font-weight: 300;
+    opacity: 0.8;
+}
+
+/* --- Input Grid --- */
+.marks-input-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.input-group input {
+    padding: 12px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.input-group input:focus {
+    outline: none;
+    border-color: #a1c4fd;
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.input-group input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* --- Buttons --- */
+.btn-calculate, .btn-reset {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-calculate {
+    background-color: #4facfe;
+    background-image: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+    color: #0d3b66;
+    box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+}
+
+.btn-calculate:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+}
+
+.btn-reset {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    margin-top: 20px;
+}
+
+.btn-reset:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* --- Result Display Section --- */
+.hidden {
+    display: none !important;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 30px 0;
+}
+
+.result-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.summary-item {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    min-width: 120px;
+}
+
+.summary-item .label {
+    display: block;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    margin-bottom: 5px;
+}
+
+.summary-item .value {
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.overall-status {
+    padding: 15px 25px;
+    font-weight: bold;
+}
+
+/* Pass/Fail Colors */
+.status-pass {
+    background-color: rgba(75, 181, 67, 0.3);
+    border: 1px solid #4BB543;
+    color: #88ff88;
+}
+
+.status-fail {
+    background-color: rgba(255, 77, 77, 0.3);
+    border: 1px solid #ff4d4d;
+    color: #ffcccc;
+}
+
+/* --- Detailed Analysis --- */
+.detailed-analysis h3 {
+    margin-bottom: 15px;
+    opacity: 0.9;
+}
+
+#analysisList {
+    list-style: none;
+}
+
+#analysisList li {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 12px 15px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+}
+
+/* Distinction Style */
+.distinction {
+    border-left: 4px solid #FFD700; /* Gold left border */
+}
+
+.sub-name {
+    font-weight: 600;
+}
+
+.sub-marks {
+    color: #fff;
+}
+
+.distinction-text {
+    color: #FFD700; /* Gold distinction text */
+    font-weight: bold;
+    font-style: italic;
+    margin-left: 10px;
+}
+
+.fail-text {
+    color: #ff4d4d;
+    font-weight: bold;
+    margin-left: 10px;
+}
+
+/* --- Responsive for Mobile --- */
+@media screen and (max-width: 500px) {
+    .calculator-container {
+        padding: 25px;
+    }
+    header h1 {
+        font-size: 2rem;
+    }
+    .result-summary {
+        flex-direction: column;
+    }
+    .summary-item {
+        width: 100%;
+    }
+}
